@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Advisory</title>
+<style>
+body {font-family: Arial; background:#f4f9f4; text-align:center;}
+</style>
+</head>
+<body>
+
+<h2>Farming Advisory</h2>
+<p id="advice">Loading...</p>
+
+<script>
+let crop = localStorage.getItem("recommendedCrop");
+let advisory = "";
+
+if(crop === "Rice")
+  advisory = "Use NPK fertilizer every 15 days. Maintain standing water. Best sowing: Next 7 days.";
+else if(crop === "Maize")
+  advisory = "Use compost + urea. Irrigate every 4 days. Best sowing: Within 10 days.";
+else if(crop === "Barley")
+  advisory = "Low water requirement. Organic fertilizer preferred. Best sowing: Within 5 days.";
+else
+  advisory = "General crop management advice.";
+
+document.getElementById("advice").innerHTML =
+`Recommended Crop: <b>${crop}</b><br><br>${advisory}<br><br>
+<a href="dashboard.html">Go to Dashboard</a>`;
+</script>
+
+</body>
+</html>
+
+

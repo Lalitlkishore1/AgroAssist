@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Crop Recommendation</title>
+<style>
+body {font-family: Arial; background:#f4f9f4; text-align:center;}
+</style>
+</head>
+<body>
+
+<h2>Crop Recommendation</h2>
+<p id="result">Loading...</p>
+
+<script>
+let city = localStorage.getItem("city");
+let soil = localStorage.getItem("soil");
+
+fetch(`https://api.openweathermap.org/data/2.5/weather?q=${city}&appid=8d8d5bbb4e214c0962ba74be8120f03b&units=metric`)
+.then(res => res.json())
+.then(data => {
+
+  let temp = data.main.temp;
+  let weather = data.weather[0].description;
+
+  let crop = "Wheat";
+  if(temp > 25 && soil === "clay") crop = "Rice";
+  else if(temp > 20 && soil === "loamy") crop = "Maize";
+  else if(temp < 20 && soil === "sandy") crop = "Barley";
+
+  localStorage.setItem("recommendedCrop", crop);
+
+  document.getElementById("result").innerHTML =
+  `Location: ${city}<br>
+   Soil: ${soil}<br>
+   Temperature: ${temp}°C<br>
+   Weather: ${weather}<br><br>
+   <b>Recommended Crop: ${crop}</b><br><br>
+   <a href="advisory.html">View Advisory</a>`;
+})
+.catch(() => {
+  document.getElementById("result").innerText = "City not found or API error";
+});
+</script>
+
+</body>
+</html>
+

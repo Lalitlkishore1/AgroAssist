@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Dashboard</title>
+<style>
+body {font-family: Arial; background:#f4f9f4; text-align:center;}
+</style>
+</head>
+<body>
+
+<h2>Your Smart Farm Dashboard</h2>
+<p id="dash">Loading...</p>
+
+<script>
+let city = localStorage.getItem("city");
+let crop = localStorage.getItem("recommendedCrop");
+
+document.getElementById("dash").innerHTML =
+`Location: ${city}<br>
+Current Crop: <b>${crop}</b><br>
+System Status: Monitoring active<br>
+Next Task: Follow advisory instructions<br><br>
+<a href="index.html">Home</a>`;
+</script>
+
+</body>
+</html>
+
+

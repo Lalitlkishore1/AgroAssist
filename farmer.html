@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Farmer Details</title>
+<style>
+body {font-family: Arial; background:#f4f9f4; text-align:center;}
+input, select, button {padding:10px; margin:8px; border-radius:6px;}
+button {background:#2e8b57; color:white; border:none;}
+</style>
+</head>
+<body>
+
+<h2>Enter Farm Information</h2>
+
+<input id="city" placeholder="Enter your city" />
+
+<br>
+
+<select id="soil">
+  <option value="clay">Clay Soil</option>
+  <option value="sandy">Sandy Soil</option>
+  <option value="loamy">Loamy Soil</option>
+</select>
+
+<br>
+
+<button onclick="submitData()">Get Recommendation</button>
+
+<script>
+function submitData(){
+  localStorage.setItem("city", document.getElementById("city").value);
+  localStorage.setItem("soil", document.getElementById("soil").value);
+  window.location.href = "crop.html";
+}
+</script>
+
+</body>
+</html>
+
